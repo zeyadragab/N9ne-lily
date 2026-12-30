@@ -1,0 +1,20 @@
+/* Our work as a git tree: the trunk is N9ne, each kind of work is a branch, each project is a commit on it. */
+.work { padding-block: 5rem 8rem; --main: #12211a; --web: #2b6cb8; --sys: #17733a; --ai: #a86a10; }
+[data-b='main'] { --c: var(--main); } [data-b='web'] { --c: var(--web); } [data-b='sys'] { --c: var(--sys); } [data-b='ai'] { --c: var(--ai); }
+.root, .commit { display: grid; grid-template-columns: clamp(120px, 13vw, 190px) minmax(0, 1fr); column-gap: clamp(1.5rem, 3.5vw, 3.5rem); } .root { height: 8rem; margin-top: 2rem; }
+.git { position: relative; } .git svg { position: absolute; inset: 0; width: 100%; height: calc(100% + 1px); overflow: visible; } [dir='rtl'] .git svg { scale: -1 1; }
+.git path { fill: none; stroke: var(--c); stroke-width: 3; vector-effect: non-scaling-stroke; } .git .faint { opacity: .2; }
+.git i { position: absolute; top: var(--at, 50%); width: 20px; height: 20px; margin-top: -10px; margin-inline-start: -10px; border-radius: 50%; background: var(--white); border: 4px solid var(--c); transition: background .2s, box-shadow .2s; }
+.commit:is(:hover, :focus-within) .git .dot { background: var(--c); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 18%, transparent); } .git .trunk { background: var(--c); }
+.commit-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; padding-block: 1.75rem; }
+.ref { display: inline-flex; align-items: center; gap: .5rem; border: 1.5px solid var(--c); color: var(--c); border-radius: 99px; padding: .1rem .85rem; margin-bottom: .8rem; font-size: .9rem; font-weight: 500; }
+.commit h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); } .commit h3 a { transition: color .2s; } .commit h3 a:hover { color: var(--lawn); } .commit .about-it { color: var(--soft); max-width: 46ch; margin-top: .6rem; }
+.goto { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.5rem; margin-top: 1.2rem; } .goto .link { padding-block: .6rem; } .goto .link:hover { color: var(--lawn); } .goto small { color: var(--soft); font-size: .9rem; } .go-visit { margin-top: 1.3rem; }
+.visit { display: inline-flex; align-items: center; gap: .6rem; background: #17733a; color: #fff; border-radius: 4px; padding: .65rem 1.2rem; font-weight: 500; transition: background .2s; } .visit:hover { background: #0f5529; } .visit svg { width: .8rem; height: .8rem; fill: none; stroke: currentColor; stroke-width: 1.8; } [dir='rtl'] .visit svg { scale: -1 1; }
+.shot { display: block; overflow: hidden; border-radius: 4px; background: #eef2ec; outline: 1px solid var(--line); outline-offset: -1px; } .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .7s cubic-bezier(.2, .7, .2, 1); } .shot:hover img { scale: 1.03; }
+/* The branches grow down to a line at 62% of the screen. Browsers without scroll timelines show the full tree. */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .git .grow { animation: grow linear both; animation-timeline: view(block 61% 38%); } } } @keyframes grow { from { clip-path: inset(0 -20px 100%); } to { clip-path: inset(0 -20px 0); } }
+@media (max-width: 860px) {
+  .root, .commit { grid-template-columns: 64px minmax(0, 1fr); column-gap: 1.2rem; } .root { height: 5rem; margin-top: 1rem; } .git path { stroke-width: 2.5; } .git i { width: 14px; height: 14px; margin-top: -7px; margin-inline-start: -7px; border-width: 3px; --at: 2.7rem; }
+  .commit-body { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-block: 1.6rem 1.9rem; }
+}

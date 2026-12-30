@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "present",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/present.mjs"
+      ],
+      "port": 4909
+    },
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 4900
+    }
+  ]
+}
