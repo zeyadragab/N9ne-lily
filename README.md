@@ -1,6 +1,6 @@
 # N9ne website
 
-Next.js static site, Arabic at `/`, English at `/en/`. Plan and open items: [plan.md](plan.md).
+Next.js static site, Arabic at `/`, English at `/en/`.
 
 - Present without internet: double-click `Start presentation.cmd` (needs Node, and `npm install` once)
 - Edit live: `npm run dev`, then http://localhost:4900
